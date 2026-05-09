@@ -4,16 +4,6 @@
 
 ---
 
-## セットアップ
-
-- [ ] `package.json` 初期化（`pnpm init`）
-- [ ] TypeScript・esbuild・型定義をインストール
-  ```
-  pnpm add -D typescript esbuild @types/node
-  ```
-- [ ] `tsconfig.json` 作成
-- [ ] `build.mjs`（esbuild スクリプト）作成
-
 ## Slack Bolt 実装
 
 - [ ] `@slack/bolt` インストール
