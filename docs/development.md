@@ -54,9 +54,32 @@ pnpm run build
 
 ## ローカル動作確認
 
-Lambda を直接実行するのではなく、ngrok 等でローカルサーバーにトンネリングして Slack からイベントを受け取る。
+`src/local.ts` でローカル HTTP サーバーを起動し、ngrok でトンネリングして Slack からイベントを受け取る。
 
-> TODO: 手順を整備する
+### 手順
+
+1. `.env` を用意する（未作成なら `.env.example` をコピーして編集）
+
+2. ローカルサーバーを起動する
+
+   ```bash
+   pnpm run dev
+   # ⚡️ Local Bolt server is running on http://localhost:3000
+   ```
+
+3. 別ターミナルで ngrok を起動する（未インストールの場合は `brew install ngrok`）
+
+   ```bash
+   ngrok http 3000
+   ```
+
+   表示された `https://<id>.ngrok-free.app` をコピーする。
+
+4. Slack アプリの設定画面（https://api.slack.com/apps）を開く
+
+   - **Event Subscriptions** → Request URL を `https://<id>.ngrok-free.app/slack/events` に更新して保存
+
+5. Slack でボットをメンションして動作確認する
 
 ---
 
