@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "dev": "tsx src/local.ts",
     "build": "node build.mjs",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -14,10 +15,12 @@
   "devDependencies": {
     "@types/node": "^25.6.2",
     "esbuild": "^0.28.0",
+    "tsx": "^4.21.0",
     "typescript": "^6.0.3"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.1045.0",
-    "@slack/bolt": "^4.7.2"
+    "@slack/bolt": "^4.7.2",
+    "dotenv": "^17.4.2"
   }
 }
