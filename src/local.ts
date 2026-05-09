@@ -12,12 +12,17 @@ const app = new App({
 })
 
 app.event('app_mention', async ({ event, say }) => {
-  const userMessage = event.text.replace(/<@[^>]+>/g, '').trim()
-  const reply = await invokeModel(userMessage)
-  await say({
-    text: reply,
-    thread_ts: event.ts,
-  })
+  console.log('app_mention received:', event.text)
+  try {
+    const userMessage = event.text.replace(/<@[^>]+>/g, '').trim()
+    const reply = await invokeModel(userMessage)
+    await say({
+      text: reply,
+      thread_ts: event.ts,
+    })
+  } catch (err) {
+    console.error('Error handling app_mention:', err)
+  }
 })
 
 ;(async () => {
