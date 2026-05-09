@@ -4,12 +4,6 @@
 
 ---
 
-## Bedrock 実装
-
-- [ ] `@aws-sdk/client-bedrock-runtime` インストール
-- [ ] `ConverseCommand` を使ったモデル呼び出し実装（`src/bedrock.ts`）
-- [ ] 環境変数からモデル ID・リージョンを読み込む
-
 ## ローカル開発・動作確認
 
 - [ ] ngrok 等で Slack イベントをローカル Lambda に転送する手順を整備
