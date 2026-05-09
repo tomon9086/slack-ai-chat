@@ -4,13 +4,6 @@
 
 ---
 
-## Slack Bolt 実装
-
-- [ ] `@slack/bolt` インストール
-- [ ] `AwsLambdaReceiver` を使った Bolt アプリ初期化（`src/slack.ts`）
-- [ ] `app_mention` イベントハンドラー実装
-- [ ] Lambda ハンドラーエントリポイント作成（`src/index.ts`）
-
 ## Bedrock 実装
 
 - [ ] `@aws-sdk/client-bedrock-runtime` インストール
