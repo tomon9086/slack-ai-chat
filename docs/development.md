@@ -85,10 +85,44 @@ pnpm run build
 
 ## Lambda へのデプロイ
 
-> TODO: デプロイ手順を記載する
-
 インフラ（Lambda 関数の作成・IAM ロール等）は別リポジトリの Terraform で管理。
 ここでは Lambda へのコードアップロードのみ扱う。
+
+### 手順
+
+1. ビルドする
+
+   ```bash
+   pnpm run build
+   ```
+
+   `dist/index.js` が生成される。
+
+2. zip にまとめる
+
+   ```bash
+   zip -j dist/function.zip dist/index.js
+   ```
+
+3. Lambda 関数コードを更新する
+
+   ```bash
+   aws lambda update-function-code \
+     --function-name <Lambda関数名> \
+     --zip-file fileb://dist/function.zip
+   ```
+
+   AWS CLI のプロファイルを指定する場合は `--profile <プロファイル名>` を追加する。
+
+4. デプロイ完了を確認する
+
+   ```bash
+   aws lambda get-function-configuration \
+     --function-name <Lambda関数名> \
+     --query 'LastUpdateStatus'
+   ```
+
+   `"Successful"` が返れば完了。
 
 ---
 
